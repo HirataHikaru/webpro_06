@@ -53,3 +53,64 @@ books には1冊ずつ次の項目を入れている．
 
 app5.js では /book/create を /book/:number より前に書いている．
 後に書くと create が :number として読まれてしまい，うまく動かない．
+
+## ページ遷移
+
+```mermaid
+stateDiagram-v2
+    [*] --> 一覧
+    一覧 --> 詳細 : 著者名をクリック
+    詳細 --> 一覧 : 本棚に戻る
+    一覧 --> 新規登録 : 追加
+    新規登録 --> 新規登録 : 登録
+    新規登録 --> 一覧 : 本棚に戻る
+    詳細 --> 編集 : 編集
+    編集 --> 一覧 : 更新
+    編集 --> 一覧 : 本棚に戻る
+    詳細 --> 一覧 : 削除
+```
+
+登録したあとは一覧ではなく，新規登録のページに戻るようにした．
+本を何冊か続けて登録するときに，毎回「追加」を押し直さなくてすむからである．
+更新と削除のあとは，結果が見えるように一覧に戻る．
+
+## それぞれの機能
+
+### GET /book（一覧）
+
+books をそのまま book.ejs に渡して表示する．
+表には ID，書名，著者を出し，著者名を詳細ページへのリンクにしている．
+リンクの番号は，表の上から 0，1，2…と数えて付けている．
+
+### GET /book/create（新規登録ページ）
+
+/public/book_new.html にリダイレクトする．
+book_new.html は書名，著者，ジャンルの入力欄と，読書状況のラジオボタンがあるフォームで，POST で /book に送る．
+
+### GET /book/:number（詳細）
+
+books[:number] の本を book_detail.ejs に渡して表示する．
+編集と削除のリンクを作るために，番号（id という名前で渡している）も一緒に渡す．
+
+### POST /book（登録）
+
+req.body から title，author，genre，status を受け取り，books の最後に push で追加する．
+id は books.length + 1 にしている．
+追加したあと，/public/book_new.html に戻る．
+
+### GET /book/edit/:number（編集ページ）
+
+books[:number] の本を book_edit.ejs に渡して表示する．
+入力欄には今のデータを最初から入れておき，読書状況のラジオボタンも今の状況に印を付けておく．
+送信先は /book/update/:number である．
+
+### POST /book/update/:number（更新）
+
+req.body の title，author，genre，status で，books[:number] の各項目を上書きする．id は変えない．
+上書きしたあと，/book に戻る．
+
+### GET /book/delete/:number（削除）
+
+books.splice(:number, 1) で，その本を配列から消す．
+消したあと，/book に戻る．
+削除の確認画面はないので，押すとすぐに消える．
