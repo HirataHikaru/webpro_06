@@ -247,6 +247,18 @@ app.get("/movie/:number", (req, res) => {
   res.render('movie_detail', {id: number, data: detail} );
 });
 
+// 映画：登録処理
+app.post("/movie", (req, res) => {
+  const id = movies.length + 1;
+  const title = req.body.title;
+  const director = req.body.director;
+  const year = Number( req.body.year );
+  const rating = Number( req.body.rating );
+  movies.push( { id: id, title: title, director: director, year: year, rating: rating } );
+  console.log( movies );
+  res.redirect('/public/movie_new.html');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
