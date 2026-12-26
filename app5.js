@@ -229,6 +229,11 @@ app.get("/book", (req, res) => {
   res.render('book', {data: books} );
 });
 
+// 本棚：新規登録画面
+app.get("/book/create", (req, res) => {
+  res.redirect('/public/book_new.html');
+});
+
 // 本棚：詳細
 app.get("/book/:number", (req, res) => {
   const number = req.params.number;
