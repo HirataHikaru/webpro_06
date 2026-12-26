@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>雑学の新規登録</title>
+</head>
+<body>
+    <h2>雑学の新規登録</h2>
+    <form action="/trivia" method="POST">
+        <label for="title">タイトル</label>
+        <input type="text" name="title" id="title" required><br>
+        <label for="content">内容</label>
+        <input type="text" name="content" id="content" size="60" required><br>
+        <label for="genre">ジャンル</label>
+        <input type="text" name="genre" id="genre"><br>
+        <label for="hee">へぇ度（1〜5）</label>
+        <input type="number" name="hee" id="hee" min="1" max="5" required><br>
+        <input type="submit" value="登録">
+    </form>
+    <a href="/trivia">雑学一覧に戻る</a>
+</body>
+</html>

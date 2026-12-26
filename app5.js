@@ -292,6 +292,11 @@ app.get("/trivia", (req, res) => {
   res.render('trivia', {data: trivia} );
 });
 
+// 雑学：新規登録画面
+app.get("/trivia/create", (req, res) => {
+  res.redirect('/public/trivia_new.html');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
