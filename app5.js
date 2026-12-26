@@ -24,6 +24,12 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+let books = [
+  { id:1, title:"DEATH NOTE", author:"大場つぐみ・小畑健", genre:"サスペンス", status:"読了" },
+  { id:2, title:"呪術廻戦", author:"芥見下々", genre:"バトル", status:"読了" },
+  { id:3, title:"HUNTER×HUNTER", author:"冨樫義博", genre:"冒険", status:"読書中" },
+];
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
