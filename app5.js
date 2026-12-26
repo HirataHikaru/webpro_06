@@ -228,3 +228,10 @@ app.listen(8080, () => console.log("Example app listening on port 8080!"));
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
 });
+
+// 本棚：詳細
+app.get("/book/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = books[ number ];
+  res.render('book_detail', {id: number, data: detail} );
+});
