@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>雑学図鑑</title>
+</head>
+<body>
+  <h2>雑学図鑑</h2>
+  <table>
+    <tr><th>ID</th><th>タイトル</th><th>へぇ度</th></tr>
+      <% let number = 0 %>
+      <% for( let row of data ) { %>
+        <tr><td><%= row.id %></td>
+        <td><a href="/trivia/<%= number %>"><%= row.title %></a></td>
+        <td><%= row.hee %></td></tr>
+        <% number += 1 %>
+      <% } %>
+  </table>
+  <a href="/trivia/create">追加</a>
+</body>
+</html>

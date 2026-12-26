@@ -287,6 +287,11 @@ app.get("/movie/delete/:number", (req, res) => {
   res.redirect('/movie');
 });
 
+// 雑学：一覧
+app.get("/trivia", (req, res) => {
+  res.render('trivia', {data: trivia} );
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
