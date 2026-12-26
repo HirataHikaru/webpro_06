@@ -323,6 +323,16 @@ app.get("/trivia/edit/:number", (req, res) => {
   res.render('trivia_edit', {id: number, data: detail} );
 });
 
+// 雑学：更新処理
+app.post("/trivia/update/:number", (req, res) => {
+  trivia[req.params.number].title = req.body.title;
+  trivia[req.params.number].content = req.body.content;
+  trivia[req.params.number].genre = req.body.genre;
+  trivia[req.params.number].hee = Number( req.body.hee );
+  console.log( trivia );
+  res.redirect('/trivia');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
