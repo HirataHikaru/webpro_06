@@ -269,3 +269,9 @@ app.post("/book/update/:number", (req, res) => {
   console.log( books );
   res.redirect('/book');
 });
+
+// 本棚：削除
+app.get("/book/delete/:number", (req, res) => {
+  books.splice( req.params.number, 1 );
+  res.redirect('/book');
+});
