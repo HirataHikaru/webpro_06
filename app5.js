@@ -36,6 +36,12 @@ let movies = [
   { id:3, title:"THE FIRST SLAM DUNK", director:"井上雄彦", year:2022, rating:5 },
 ];
 
+let trivia = [
+  { id:1, title:"下世話＝「下品」ではなかった", content:"本来は「世間でよく話されること」という意味．「下品な話」の意味は後から広まった．", genre:"言葉", hee:4 },
+  { id:2, title:"「幸」は手かせの形？", content:"「手かせ程度で済み，重い刑を免れてラッキー」が由来だとする説がある．", genre:"漢字", hee:5 },
+  { id:3, title:"「だめ」は囲碁用語", content:"囲碁の「駄目」は，どちらが打っても得にならない場所のこと．そこから「無駄」「してはいけない」の意味に広がった．「駄目押し」も囲碁が元．", genre:"言葉", hee:4 },
+];
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
