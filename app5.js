@@ -240,6 +240,13 @@ app.get("/movie/create", (req, res) => {
   res.redirect('/public/movie_new.html');
 });
 
+// 映画：詳細
+app.get("/movie/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = movies[ number ];
+  res.render('movie_detail', {id: number, data: detail} );
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
