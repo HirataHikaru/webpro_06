@@ -235,6 +235,58 @@ app.get("/janken2", (req, res) => {
 });
 
 
+// 本棚：一覧
+app.get("/book", (req, res) => {
+  res.render('book', {data: books} );
+});
+
+// 本棚：新規登録画面
+app.get("/book/create", (req, res) => {
+  res.redirect('/public/book_new.html');
+});
+
+// 本棚：詳細
+app.get("/book/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = books[ number ];
+  res.render('book_detail', {id: number, data: detail} );
+});
+
+// 本棚：登録処理
+app.post("/book", (req, res) => {
+  const id = books.length + 1;
+  const title = req.body.title;
+  const author = req.body.author;
+  const genre = req.body.genre;
+  const status = req.body.status;
+  books.push( { id: id, title: title, author: author, genre: genre, status: status } );
+  console.log( books );
+  res.redirect('/public/book_new.html');
+});
+
+// 本棚：編集画面
+app.get("/book/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = books[ number ];
+  res.render('book_edit', {id: number, data: detail} );
+});
+
+// 本棚：更新処理
+app.post("/book/update/:number", (req, res) => {
+  books[req.params.number].title = req.body.title;
+  books[req.params.number].author = req.body.author;
+  books[req.params.number].genre = req.body.genre;
+  books[req.params.number].status = req.body.status;
+  console.log( books );
+  res.redirect('/book');
+});
+
+// 本棚：削除
+app.get("/book/delete/:number", (req, res) => {
+  books.splice( req.params.number, 1 );
+  res.redirect('/book');
+});
+
 // 映画：一覧
 app.get("/movie", (req, res) => {
   res.render('movie', {data: movies} );
@@ -337,58 +389,6 @@ app.post("/trivia/update/:number", (req, res) => {
 app.get("/trivia/delete/:number", (req, res) => {
   trivia.splice( req.params.number, 1 );
   res.redirect('/trivia');
-});
-
-// 本棚：一覧
-app.get("/book", (req, res) => {
-  res.render('book', {data: books} );
-});
-
-// 本棚：新規登録画面
-app.get("/book/create", (req, res) => {
-  res.redirect('/public/book_new.html');
-});
-
-// 本棚：詳細
-app.get("/book/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = books[ number ];
-  res.render('book_detail', {id: number, data: detail} );
-});
-
-// 本棚：登録処理
-app.post("/book", (req, res) => {
-  const id = books.length + 1;
-  const title = req.body.title;
-  const author = req.body.author;
-  const genre = req.body.genre;
-  const status = req.body.status;
-  books.push( { id: id, title: title, author: author, genre: genre, status: status } );
-  console.log( books );
-  res.redirect('/public/book_new.html');
-});
-
-// 本棚：編集画面
-app.get("/book/edit/:number", (req, res) => {
-  const number = req.params.number;
-  const detail = books[ number ];
-  res.render('book_edit', {id: number, data: detail} );
-});
-
-// 本棚：更新処理
-app.post("/book/update/:number", (req, res) => {
-  books[req.params.number].title = req.body.title;
-  books[req.params.number].author = req.body.author;
-  books[req.params.number].genre = req.body.genre;
-  books[req.params.number].status = req.body.status;
-  console.log( books );
-  res.redirect('/book');
-});
-
-// 本棚：削除
-app.get("/book/delete/:number", (req, res) => {
-  books.splice( req.params.number, 1 );
-  res.redirect('/book');
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
