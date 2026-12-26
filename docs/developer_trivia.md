@@ -119,3 +119,16 @@ hee は Number() で数値に直す．id は変えない．
 trivia.splice(:number, 1) で，その雑学を配列から消す．
 消したあと，/trivia に戻る．
 削除の確認画面はないので，押すとすぐに消える．
+
+## 授業で説明していない技術
+
+### input の min と max
+
+`<input type="number" min="1" max="5">` のように書くと，数字の入力欄に入れられる数の範囲を決められる．
+範囲の外の数を入れて登録しようとすると，ブラウザが送信を止めてメッセージを出してくれる．
+へぇ度は1〜5の5段階にしたかったので，trivia_new.html と trivia_edit.ejs のへぇ度の欄で使った．
+
+### input の size
+
+`<input type="text" size="60">` のように書くと，入力欄の横幅を文字数で決められる．
+雑学の内容は長い文章になるので，trivia_new.html と trivia_edit.ejs の内容の欄を広くするために使った．
