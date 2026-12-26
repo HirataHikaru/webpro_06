@@ -235,6 +235,11 @@ app.get("/movie", (req, res) => {
   res.render('movie', {data: movies} );
 });
 
+// 映画：新規登録画面
+app.get("/movie/create", (req, res) => {
+  res.redirect('/public/movie_new.html');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
