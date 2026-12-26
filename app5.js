@@ -30,6 +30,12 @@ let books = [
   { id:3, title:"HUNTER×HUNTER", author:"冨樫義博", genre:"冒険", status:"読書中" },
 ];
 
+let movies = [
+  { id:1, title:"千と千尋の神隠し", director:"宮崎駿", year:2001, rating:5 },
+  { id:2, title:"君の名は。", director:"新海誠", year:2016, rating:4 },
+  { id:3, title:"THE FIRST SLAM DUNK", director:"井上雄彦", year:2022, rating:5 },
+];
+
 app.get("/keiyo2", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('keiyo2', {data: station2} );
