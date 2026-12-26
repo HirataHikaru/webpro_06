@@ -333,6 +333,12 @@ app.post("/trivia/update/:number", (req, res) => {
   res.redirect('/trivia');
 });
 
+// 雑学：削除
+app.get("/trivia/delete/:number", (req, res) => {
+  trivia.splice( req.params.number, 1 );
+  res.redirect('/trivia');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
