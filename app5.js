@@ -252,3 +252,10 @@ app.post("/book", (req, res) => {
   console.log( books );
   res.redirect('/public/book_new.html');
 });
+
+// 本棚：編集画面
+app.get("/book/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = books[ number ];
+  res.render('book_edit', {id: number, data: detail} );
+});
