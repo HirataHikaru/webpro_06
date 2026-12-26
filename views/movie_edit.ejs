@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.title %></title>
+</head>
+<body>
+  <h2><%= data.title %>の編集</h2>
+  <form action="/movie/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>タイトル</td><td><input type="text" name="title" value="<%= data.title %>" required></td></tr>
+      <tr><td>監督</td><td><input type="text" name="director" value="<%= data.director %>" required></td></tr>
+      <tr><td>公開年</td><td><input type="number" name="year" value="<%= data.year %>" required></td></tr>
+      <tr><td>評価（1〜5）</td><td><input type="number" name="rating" value="<%= data.rating %>" min="1" max="5" required></td></tr>
+    </table>
+    <input type="submit" value="更新">
+  </form>
+  <a href="/movie">映画一覧に戻る</a>
+</body>
+</html>

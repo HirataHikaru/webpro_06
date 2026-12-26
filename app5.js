@@ -259,6 +259,13 @@ app.post("/movie", (req, res) => {
   res.redirect('/public/movie_new.html');
 });
 
+// 映画：編集画面
+app.get("/movie/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = movies[ number ];
+  res.render('movie_edit', {id: number, data: detail} );
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
