@@ -266,6 +266,16 @@ app.get("/movie/edit/:number", (req, res) => {
   res.render('movie_edit', {id: number, data: detail} );
 });
 
+// 映画：更新処理
+app.post("/movie/update/:number", (req, res) => {
+  movies[req.params.number].title = req.body.title;
+  movies[req.params.number].director = req.body.director;
+  movies[req.params.number].year = Number( req.body.year );
+  movies[req.params.number].rating = Number( req.body.rating );
+  console.log( movies );
+  res.redirect('/movie');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
