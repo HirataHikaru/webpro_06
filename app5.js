@@ -316,6 +316,13 @@ app.post("/trivia", (req, res) => {
   res.redirect('/public/trivia_new.html');
 });
 
+// 雑学：編集画面
+app.get("/trivia/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = trivia[ number ];
+  res.render('trivia_edit', {id: number, data: detail} );
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
