@@ -228,7 +228,6 @@ app.get("/janken2", (req, res) => {
   res.render( 'janken2', display );
 });
 
-app.listen(8080, () => console.log("Example app listening on port 8080!"));
 
 // 映画：一覧
 app.get("/movie", (req, res) => {
@@ -333,3 +332,5 @@ app.get("/book/delete/:number", (req, res) => {
   books.splice( req.params.number, 1 );
   res.redirect('/book');
 });
+
+app.listen(8080, () => console.log("Example app listening on port 8080!"));
