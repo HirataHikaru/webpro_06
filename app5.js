@@ -240,3 +240,15 @@ app.get("/book/:number", (req, res) => {
   const detail = books[ number ];
   res.render('book_detail', {id: number, data: detail} );
 });
+
+// 本棚：登録処理
+app.post("/book", (req, res) => {
+  const id = books.length + 1;
+  const title = req.body.title;
+  const author = req.body.author;
+  const genre = req.body.genre;
+  const status = req.body.status;
+  books.push( { id: id, title: title, author: author, genre: genre, status: status } );
+  console.log( books );
+  res.redirect('/public/book_new.html');
+});
