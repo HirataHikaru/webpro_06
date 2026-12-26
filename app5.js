@@ -304,6 +304,18 @@ app.get("/trivia/:number", (req, res) => {
   res.render('trivia_detail', {id: number, data: detail} );
 });
 
+// 雑学：登録処理
+app.post("/trivia", (req, res) => {
+  const id = trivia.length + 1;
+  const title = req.body.title;
+  const content = req.body.content;
+  const genre = req.body.genre;
+  const hee = Number( req.body.hee );
+  trivia.push( { id: id, title: title, content: content, genre: genre, hee: hee } );
+  console.log( trivia );
+  res.redirect('/public/trivia_new.html');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
