@@ -259,3 +259,13 @@ app.get("/book/edit/:number", (req, res) => {
   const detail = books[ number ];
   res.render('book_edit', {id: number, data: detail} );
 });
+
+// 本棚：更新処理
+app.post("/book/update/:number", (req, res) => {
+  books[req.params.number].title = req.body.title;
+  books[req.params.number].author = req.body.author;
+  books[req.params.number].genre = req.body.genre;
+  books[req.params.number].status = req.body.status;
+  console.log( books );
+  res.redirect('/book');
+});
