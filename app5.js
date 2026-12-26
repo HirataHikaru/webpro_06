@@ -276,6 +276,12 @@ app.post("/movie/update/:number", (req, res) => {
   res.redirect('/movie');
 });
 
+// 映画：削除
+app.get("/movie/delete/:number", (req, res) => {
+  movies.splice( req.params.number, 1 );
+  res.redirect('/movie');
+});
+
 // 本棚：一覧
 app.get("/book", (req, res) => {
   res.render('book', {data: books} );
